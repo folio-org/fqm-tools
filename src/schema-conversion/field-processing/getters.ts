@@ -133,6 +133,16 @@ export function getNestedGetters(
 
   // todo: we might want the lower from the array case?
   if (!parentIsArrayType) {
+    // arrays of simple values (e.g. tags.tagList) must stay jsonb; ->> would return the whole array as text
+    if (
+      innerDataType.dataType === DataTypeValue.jsonbArrayType &&
+      innerDataType.itemDataType?.dataType !== DataTypeValue.objectType
+    ) {
+      return {
+        valueGetter: `:${source}.jsonb${path}->'${prop}'`,
+      };
+    }
+
     return {
       valueGetter: `:${source}.jsonb${path}->>'${prop}'`,
     };

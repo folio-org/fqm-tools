@@ -214,4 +214,16 @@ describe('getDataType', () => {
     const nestedField = (dataType.itemDataType as { properties: { property: string }[] }).properties[0];
     expect(nestedField.property).toBe('customPropertyName');
   });
+
+  it('keeps nested arrays of strings as jsonb, e.g. tags.tagList', () => {
+    const [dataType, issues] = getDataType(
+      { type: 'object', properties: { tagList: { type: 'array', items: { type: 'string' } } } },
+      "->'tags'",
+      entityTypeConfig,
+      config,
+    );
+
+    expect(issues).toBeEmpty();
+    expect(dataType.properties?.[0].valueGetter).toBe(":sauce.jsonb->'tags'->'tagList'");
+  });
 });
