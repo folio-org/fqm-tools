@@ -325,6 +325,18 @@ describe('getNestedGetters', () => {
         valueGetter: `:sauce.jsonb->>'prop'`,
       },
     ],
+    [
+      { dataType: DataTypeValue.jsonbArrayType, itemDataType: { dataType: DataTypeValue.stringType } },
+      {
+        valueGetter: `:sauce.jsonb->'prop'`,
+      },
+    ],
+    [
+      { dataType: DataTypeValue.jsonbArrayType, itemDataType: { dataType: DataTypeValue.objectType, properties: [] } },
+      {
+        valueGetter: `:sauce.jsonb->>'prop'`,
+      },
+    ],
   ])('dataType %o yields %o in non-array context', (dataType, expected) => {
     expect(getNestedGetters('sauce', 'prop', '', dataType, false)).toEqual(expected);
   });
